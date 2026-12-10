@@ -16,4 +16,7 @@ struct PhCalibration {
 
 PhCalibration getOrDefaultPhCalibration();
 
+/* As above, but with the board's own defaults when nothing is stored. */
+PhCalibration getOrDefaultPhCalibration(float defaultSlope, float defaultOffset);
+
 void savePhCalibration(float slopw, float offset);
