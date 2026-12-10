@@ -20,7 +20,10 @@
 #define DS18B20_GPIO_PIN 4
 #define CQRSENYW001_GPIO_PIN 34
 #define CQRSENTDS01_GPIO_PIN 35
-#define PH_METER_V_1_1_GPIO_PIN 32
+#define PH_METER_V_1_1_GPIO_PIN 32  // DFRobot pH meter V1.1 (board damaged; not in use)
+#define PH4502C_GPIO_PIN 32
+// Po goes through two equal resistors, so the pin sees half of it.
+#define PH4502C_DIVIDER_RATIO 2.0f
 // END ESP32 specific configurations
 
 /*******************************************************************************
@@ -36,3 +39,10 @@
 // TODO: In the future, we could hae more resolved
 // read intervals (e.g. each sensor could be configured)
 #define DEFAULT_READ_INTERVAL 3000
+
+/*******************************************************************************
+ * Logging
+ ******************************************************************************/
+// 1: print every reading and what happened to it (published, skipped, offline).
+// About one line per sensor every DEFAULT_READ_INTERVAL; set to 0 to quieten.
+#define LOG_READINGS 1

@@ -27,6 +27,10 @@ void DS18B20::read() {
     if (!hasValidReading()) {
         Serial.printf("[DS18B20] GPIO %u: no response (read -127), %u device(s) on bus; not publishing\n",
                       _pin, sensors.getDeviceCount());
+    } else if (lastReadTemperature == 85.0f) {
+        // 85 C is the sensor's power-on value: it answered but never finished a
+        // conversion. Usually a power or wiring problem (ex/ VCC on the wrong pin).
+        Serial.printf("[DS18B20] GPIO %u: read 85.00 C, the power-on default; check VCC/GND wiring\n", _pin);
     }
 }
 

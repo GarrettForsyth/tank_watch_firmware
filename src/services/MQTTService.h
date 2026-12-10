@@ -71,8 +71,15 @@ public:
 
     /**
      * Publish a sensor reading to the MQTT broker.
+     * Returns false if offline or the publish failed (failures are logged).
      */ 
-    void publishReading(Sensor* sensor);
+    bool publishReading(Sensor* sensor);
+
+    /**
+     * The device ID used in topics: the Wi-Fi MAC without colons.
+     * Set in begin().
+     */
+    const char* getDeviceId() const { return deviceId; }
 
 private:
     static constexpr uint32_t WIFI_RETRY_MS = 10000;
@@ -83,6 +90,7 @@ private:
     uint32_t lastWifiAttemptMs = 0;
     uint32_t lastMqttAttemptMs = 0;
     uint32_t lastOnlineMs = 0;
+    bool wasWifiConnected = false;
 
     WiFiClient wifiClient;
     PubSubClient mqttClient;

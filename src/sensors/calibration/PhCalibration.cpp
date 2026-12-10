@@ -13,12 +13,16 @@ constexpr const char* KEY_SLOPE = "ph_slope";
 constexpr const char* KEY_OFFSET = "ph_offset";
 
 PhCalibration getOrDefaultPhCalibration() {
+    return getOrDefaultPhCalibration(DEFAULT_SLOPE, DEFAULT_OFFSET);
+}
+
+PhCalibration getOrDefaultPhCalibration(float defaultSlope, float defaultOffset) {
     Preferences prefs;
     prefs.begin(NVS_NAME_SPACE, true); // Read only
 
     PhCalibration calibration;
-    calibration.slope = prefs.getFloat(KEY_SLOPE, DEFAULT_SLOPE);
-    calibration.offset = prefs.getFloat(KEY_OFFSET, DEFAULT_OFFSET);
+    calibration.slope = prefs.getFloat(KEY_SLOPE, defaultSlope);
+    calibration.offset = prefs.getFloat(KEY_OFFSET, defaultOffset);
 
     prefs.end();
     return calibration;
